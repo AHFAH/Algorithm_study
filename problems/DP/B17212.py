@@ -6,14 +6,13 @@ nums = [1, 2, 5, 7]
 dp = [1e9] * (N+1)
 
 dp[0] = 0
-dp[1] = 1
-dp[2] = 1
-dp[5] = 1
-dp[7] = 1
 
 for i in range(1, N+1):
     for j in nums:
-        dp[i] = min(dp[i], dp[j]*(i//j) + dp[i%j])
-    print(dp[i])
+        if i - j < 0:
+            break
+        else:
+            dp[i] = min(dp[i-j] + 1, dp[i])
+        
 
-# print(dp[N])
+print(dp[N])
